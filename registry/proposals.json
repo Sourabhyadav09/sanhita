@@ -1,0 +1,36 @@
+{
+  "note": "LLM compiler proposals awaiting maker-checker review. Nothing here runs until a human approves it — this queue IS the 'Refuse' beat of the demo, and under SEBI's AI-accountability regime (Reg 18-DA, Feb 2025) it is the only legal posture.",
+  "proposals": [
+    {
+      "id": "OBL-005",
+      "title": "Daily reporting of margin trading facility (MTF) exposure to exchange",
+      "source": {
+        "document": "SEBI Master Circular for Stock Brokers, SEBI/HO/MIRSD/MIRSD-PoD/P/CIR/2025/90, June 17, 2025",
+        "section": "Annexure-15 — Format of Daily Reporting by members on amounts financed under Margin Trading Facility",
+        "clause_text": "Members offering margin trading facility shall report daily, in the prescribed format, the amounts financed under the facility.",
+        "url": "https://www.sebi.gov.in/legal/circulars/jun-2025/master-circular-for-stock-brokers_94716.html"
+      },
+      "applicable_entity": ["stock_broker", "trading_member"],
+      "trigger": { "type": "schedule", "cadence": "daily", "event": null },
+      "deadline": {
+        "rule": "Daily, by exchange-prescribed cut-off. CUT-OFF TIME NOT CONFIDENTLY EXTRACTED from corpus.",
+        "params": { "cutoff_time_ist": null }
+      },
+      "check": { "engine": "builtin", "name": "check_mtf_daily_reporting", "scope": "firm_level" },
+      "evidence_required": [
+        "Daily MTF report acknowledgement",
+        "Annexure-15 format file archive"
+      ],
+      "escalation": { "on_failure": "Alert compliance officer", "sla_days": 1 },
+      "compilation": {
+        "compiled_by": "llm",
+        "model": "claude (structured outputs)",
+        "confidence": 0.58,
+        "review": { "status": "pending", "reviewer": null, "reviewed_at": null, "note": "Below activation threshold (0.85): reporting cut-off time and applicability-to-non-MTF-members ambiguous. Queued for compliance officer." }
+      },
+      "status": "proposed",
+      "version": 1,
+      "supersedes": null
+    }
+  ]
+}

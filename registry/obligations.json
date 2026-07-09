@@ -1,0 +1,134 @@
+{
+  "registry_version": "0.1.0",
+  "corpus": "SEBI Master Circular for Stock Brokers, SEBI/HO/MIRSD/MIRSD-PoD/P/CIR/2025/90, June 17, 2025",
+  "note": "Hand-compiled gold reference set for the idea-round scaffold. Clause texts are tight excerpts/paraphrases pending W1 verbatim extraction; deadline parameters carry a review note where re-verification against the corpus is scheduled.",
+  "obligations": [
+    {
+      "id": "OBL-001",
+      "title": "Settlement of running account of client funds",
+      "source": {
+        "document": "SEBI Master Circular for Stock Brokers, SEBI/HO/MIRSD/MIRSD-PoD/P/CIR/2025/90, June 17, 2025",
+        "section": "Section: Settlement of Running Account of Client's Funds lying with Trading Member",
+        "clause_text": "The running account of client funds shall be settled at least once within a calendar quarter (or calendar month, per the client's preference); client funds lying with the trading member beyond the permitted period must be returned to the client.",
+        "url": "https://www.sebi.gov.in/legal/circulars/jun-2025/master-circular-for-stock-brokers_94716.html"
+      },
+      "applicable_entity": ["stock_broker", "trading_member"],
+      "trigger": { "type": "schedule", "cadence": "daily", "event": null },
+      "deadline": {
+        "rule": "Settle at least once per quarter (client preference: quarterly) or per month (preference: monthly).",
+        "params": { "max_days_quarterly": 92, "max_days_monthly": 32 }
+      },
+      "check": { "engine": "builtin", "name": "check_running_account_settlement", "scope": "per_client" },
+      "evidence_required": [
+        "Client-wise last settlement date and amount",
+        "Bank/UPI transfer proof of funds returned",
+        "Retention statement issued to client"
+      ],
+      "escalation": { "on_failure": "Remediation task to compliance officer; settle and document within SLA", "sla_days": 3 },
+      "compilation": {
+        "compiled_by": "human",
+        "model": null,
+        "confidence": 1.0,
+        "review": { "status": "approved", "reviewer": "team-lead", "reviewed_at": "2026-07-09T18:30:00+05:30", "note": "Gold reference. Exact first-Friday scheduling nuance to be encoded in W1." }
+      },
+      "status": "active",
+      "version": 1,
+      "supersedes": null
+    },
+    {
+      "id": "OBL-002",
+      "title": "Upfront collection of margins from clients",
+      "source": {
+        "document": "SEBI Master Circular for Stock Brokers, SEBI/HO/MIRSD/MIRSD-PoD/P/CIR/2025/90, June 17, 2025",
+        "section": "Section: Collection and reporting of margins by TM/CM in Cash Segment; Framework to Enable Verification of Upfront Collection of Margins",
+        "clause_text": "Trading members shall collect applicable margins (VaR + ELM) from clients on an upfront basis; short-collection or non-collection attracts penalty and must be reported to the exchange.",
+        "url": "https://www.sebi.gov.in/legal/circulars/jun-2025/master-circular-for-stock-brokers_94716.html"
+      },
+      "applicable_entity": ["stock_broker", "trading_member", "clearing_member"],
+      "trigger": { "type": "schedule", "cadence": "daily", "event": null },
+      "deadline": {
+        "rule": "Margins collected upfront must equal or exceed the margin required per client per day.",
+        "params": { "min_collection_ratio": 1.0 }
+      },
+      "check": { "engine": "builtin", "name": "check_upfront_margin", "scope": "per_client" },
+      "evidence_required": [
+        "Client-wise margin required vs collected snapshot",
+        "Margin reporting file submitted to exchange",
+        "Penalty ledger for short-collection instances"
+      ],
+      "escalation": { "on_failure": "Immediate alert to RMS + compliance officer; collect shortfall or restrict exposure", "sla_days": 1 },
+      "compilation": {
+        "compiled_by": "human",
+        "model": null,
+        "confidence": 1.0,
+        "review": { "status": "approved", "reviewer": "team-lead", "reviewed_at": "2026-07-09T18:30:00+05:30", "note": "Gold reference. Peak-margin nuances and Apr 2025 timeline amendment (CIR/2025/57) are the W4 Delta Engine demo." }
+      },
+      "status": "active",
+      "version": 1,
+      "supersedes": null
+    },
+    {
+      "id": "OBL-003",
+      "title": "Half-yearly internal audit report submission to exchanges",
+      "source": {
+        "document": "SEBI Master Circular for Stock Brokers, SEBI/HO/MIRSD/MIRSD-PoD/P/CIR/2025/90, June 17, 2025",
+        "section": "Para 15.6.5 — Submissions of Internal Audit Report",
+        "clause_text": "Stock brokers shall ensure that internal audit reports are submitted to the exchanges within three months of the end of the half-year for which the audit is conducted.",
+        "url": "https://www.sebi.gov.in/legal/circulars/jun-2025/master-circular-for-stock-brokers_94716.html"
+      },
+      "applicable_entity": ["stock_broker"],
+      "trigger": { "type": "schedule", "cadence": "half_yearly", "event": null },
+      "deadline": {
+        "rule": "Submit within 3 months of half-year end.",
+        "params": { "max_days_after_half_year_end": 92 }
+      },
+      "check": { "engine": "builtin", "name": "check_internal_audit_submission", "scope": "firm_level" },
+      "evidence_required": [
+        "Internal audit report acknowledgement from exchange portal",
+        "Auditor appointment record",
+        "Board/proprietor review note on findings"
+      ],
+      "escalation": { "on_failure": "Escalate to principal officer; late submission attracts exchange penalty", "sla_days": 7 },
+      "compilation": {
+        "compiled_by": "human",
+        "model": null,
+        "confidence": 1.0,
+        "review": { "status": "approved", "reviewer": "team-lead", "reviewed_at": "2026-07-09T18:30:00+05:30", "note": "Gold reference." }
+      },
+      "status": "active",
+      "version": 1,
+      "supersedes": null
+    },
+    {
+      "id": "OBL-004",
+      "title": "Periodic upload of client funds & securities balances to exchange",
+      "source": {
+        "document": "SEBI Master Circular for Stock Brokers, SEBI/HO/MIRSD/MIRSD-PoD/P/CIR/2025/90, June 17, 2025",
+        "section": "Section: Uploading client's funds and securities balances by Stock Brokers to Stock Exchange System (enhanced supervision)",
+        "clause_text": "Stock brokers shall upload clients' fund and securities balances to the stock exchange system at the prescribed periodicity, for onward transmission to clients for transparency.",
+        "url": "https://www.sebi.gov.in/legal/circulars/jun-2025/master-circular-for-stock-brokers_94716.html"
+      },
+      "applicable_entity": ["stock_broker", "trading_member"],
+      "trigger": { "type": "schedule", "cadence": "weekly", "event": null },
+      "deadline": {
+        "rule": "Upload at prescribed periodicity (weekly assumed for scaffold; verify exact periodicity in W1).",
+        "params": { "max_days_since_upload": 7 }
+      },
+      "check": { "engine": "builtin", "name": "check_balance_upload", "scope": "firm_level" },
+      "evidence_required": [
+        "Exchange upload acknowledgement with timestamp",
+        "Record count reconciliation vs back-office"
+      ],
+      "escalation": { "on_failure": "Remediation task to operations head; upload immediately and document delay", "sla_days": 2 },
+      "compilation": {
+        "compiled_by": "human",
+        "model": null,
+        "confidence": 0.9,
+        "review": { "status": "approved", "reviewer": "team-lead", "reviewed_at": "2026-07-09T18:30:00+05:30", "note": "Periodicity parameter flagged for W1 corpus re-verification — honest uncertainty, recorded." }
+      },
+      "status": "active",
+      "version": 1,
+      "supersedes": null
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Core scaffold: Python 3.10+ standard library only.
+# Optional — LLM compiler stage (sanhita/compiler.py):
+anthropic>=0.40

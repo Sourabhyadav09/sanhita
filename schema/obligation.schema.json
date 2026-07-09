@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sanhita.example/schema/obligation.schema.json",
+  "title": "Obligation",
+  "description": "A single regulatory obligation compiled from SEBI regulatory text into a machine-executable object. This is SANHITA's compilation target: one clause in, one (or more) of these out.",
+  "type": "object",
+  "required": [
+    "id", "title", "source", "applicable_entity", "trigger", "deadline",
+    "check", "evidence_required", "escalation", "compilation", "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^OBL-[0-9]{3,}$",
+      "description": "Stable registry identifier."
+    },
+    "title": { "type": "string", "description": "Short human-readable name." },
+    "source": {
+      "type": "object",
+      "required": ["document", "section", "clause_text"],
+      "properties": {
+        "document": { "type": "string", "description": "Exact document title + reference number + date." },
+        "section": { "type": "string", "description": "Section/para/annexure citation within the document." },
+        "clause_text": { "type": "string", "description": "Verbatim (or tightly excerpted) source clause — the ground truth the compilation must remain traceable to." },
+        "url": { "type": "string" }
+      }
+    },
+    "applicable_entity": {
+      "type": "array",
+      "items": { "enum": ["stock_broker", "trading_member", "clearing_member", "ria", "rta", "amc", "depository_participant"] },
+      "description": "Which intermediary categories this obligation binds."
+    },
+    "trigger": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["schedule", "event"], "description": "schedule = runs on a cadence; event = fires on an operational event." },
+        "cadence": { "enum": ["daily", "weekly", "monthly", "quarterly", "half_yearly", "annual", null], "description": "Required when type=schedule." },
+        "event": { "type": ["string", "null"], "description": "Operational event name when type=event (e.g. 'client_payin_default')." }
+      }
+    },
+    "deadline": {
+      "type": "object",
+      "required": ["rule"],
+      "properties": {
+        "rule": { "type": "string", "description": "Human-readable deadline rule as stated in the source." },
+        "params": { "type": "object", "description": "Machine parameters the check consumes (e.g. {\"max_days_since_settlement\": 92})." }
+      }
+    },
+    "check": {
+      "type": "object",
+      "required": ["engine", "name"],
+      "properties": {
+        "engine": { "enum": ["builtin", "dsl"], "description": "builtin = named function in runtime.py (scaffold); dsl = declarative rule (prototype round)." },
+        "name": { "type": "string", "description": "Check function or rule name the runtime dispatches on." },
+        "scope": { "enum": ["per_client", "firm_level"], "default": "firm_level" }
+      }
+    },
+    "evidence_required": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "What an inspector would ask for; each check run emits an evidence record referencing these."
+    },
+    "escalation": {
+      "type": "object",
+      "properties": {
+        "on_failure": { "type": "string", "description": "Who is notified / what task opens." },
+        "sla_days": { "type": "integer", "description": "Days allowed for remediation before escalation." }
+      }
+    },
+    "compilation": {
+      "type": "object",
+      "required": ["compiled_by", "confidence", "review"],
+      "description": "Provenance of the compilation itself — the maker-checker record.",
+      "properties": {
+        "compiled_by": { "enum": ["llm", "human"], "description": "Scaffold registry is human-compiled gold; LLM proposals arrive via compiler.py." },
+        "model": { "type": ["string", "null"] },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "review": {
+          "type": "object",
+          "required": ["status"],
+          "properties": {
+            "status": { "enum": ["pending", "approved", "rejected", "needs_edit"] },
+            "reviewer": { "type": ["string", "null"] },
+            "reviewed_at": { "type": ["string", "null"], "format": "date-time" },
+            "note": { "type": ["string", "null"] }
+          }
+        }
+      }
+    },
+    "status": {
+      "enum": ["active", "proposed", "superseded", "retired"],
+      "description": "Only 'active' obligations run. LLM output lands as 'proposed' — human approval activates. Delta Engine marks replaced versions 'superseded'."
+    },
+    "version": { "type": "integer", "default": 1 },
+    "supersedes": { "type": ["string", "null"], "description": "Previous obligation id/version replaced by a regulatory delta." }
+  }
+}

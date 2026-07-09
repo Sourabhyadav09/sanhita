@@ -1,0 +1,5 @@
+client_code,client_name,settlement_preference,funds_balance_inr,last_trade_date,last_settlement_date,margin_required_inr,margin_collected_inr
+C001,Asha Traders,quarterly,125000,2026-07-07,2026-03-06,180000,180000
+C002,Bharat Investments,monthly,5200,2026-07-08,2026-06-19,95000,95000
+C003,Chitra Capital,quarterly,0,2026-07-08,2026-05-15,300000,210000
+C004,Deepak Securities,monthly,78000,2026-07-06,2026-06-26,150000,150000
